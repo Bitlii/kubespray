@@ -1,0 +1,16 @@
+---
+- name: 关闭防火墙 | 收集服务信息
+  ansible.builtin.service_facts:
+
+- name: 关闭防火墙 | 停止并禁用防火墙服务
+  ansible.builtin.systemd_service:
+    name: "{{ item }}"
+    state: stopped
+    enabled: false
+  # 仅处理会主动插入拦截规则的防火墙管理器；
+  # iptables / ip6tables / nftables 服务只负责开机恢复静态规则，
+  # 与 kube-proxy 无关，无需停止
+  loop:
+    - firewalld
+    - ufw
+  when: (item ~ '.service') in ansible_facts.services

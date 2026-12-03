@@ -1,0 +1,3 @@
+- name: Disk Mount
+  import_tasks: mount.yml
+  become: true

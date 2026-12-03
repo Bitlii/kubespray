@@ -74,7 +74,12 @@
       delegate_to: "{{ download_delegate }}"
       delegate_facts: false
       register: container_save_status
-      failed_when: container_save_status.stderr
+      # Containerd v2.2+ writes deprecation notices (e.g. cgroup v1 support) to stderr
+      # while still exiting successfully, so only treat non-warning output as a failure.
+      failed_when: >-
+        container_save_status.rc != 0 or
+        (container_save_status.stderr_lines | default([]) |
+        reject('search', 'level=warning') | list | length > 0)
       run_once: true
       become: "{{ user_can_become_root | default(false) or not download_localhost }}"
       when:

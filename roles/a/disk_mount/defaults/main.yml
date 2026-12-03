@@ -1,0 +1,2 @@
+min_size_gb: 50   # 最小磁盘大小，单位G, 小于这个大小的磁盘不会被挂载
+base_mount_path: "/data"

@@ -1,0 +1,14 @@
+---
+# 系统基础配置
+
+# 是否关闭防火墙（停止并禁用 firewalld / ufw）
+# 说明：K8s 依赖 netfilter 内核模块与 iptables/nft 命令，不依赖
+# iptables.service / ip6tables.service / nftables.service，故不处理这三个服务
+disable_firewall: true
+
+# 是否禁用 IPv6
+# 注意：若集群计划使用 IPv6（ipv6_stack / dual-stack），请置为 false
+disable_ipv6: true
+
+# 禁用 IPv6 时同时修正 /etc/sysctl.conf 中的 net.ipv4.ip_forward=0
+ensure_ip_forward: true

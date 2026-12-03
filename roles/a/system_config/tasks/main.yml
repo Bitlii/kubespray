@@ -1,0 +1,8 @@
+---
+- name: System Config | 关闭防火墙
+  ansible.builtin.import_tasks: firewall.yml
+  when: disable_firewall | bool
+
+- name: System Config | 禁用 IPv6
+  ansible.builtin.import_tasks: ipv6.yml
+  when: disable_ipv6 | bool

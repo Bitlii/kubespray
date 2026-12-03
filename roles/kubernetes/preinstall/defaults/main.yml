@@ -97,6 +97,8 @@ supported_os_distributions:
   - 'UnionTech'
   - 'UniontechOS'
   - 'openEuler'
+  - 'ctyunos'
+  - 'CTyunOS'
 
 # Extending some distributions into the redhat os family
 redhat_os_family_extensions:

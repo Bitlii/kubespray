@@ -1,0 +1,51 @@
+all:
+  hosts:
+    node1:
+      ansible_host: 192.168.14.243
+      ip: 192.168.14.243
+      access_ip: 192.168.14.243
+  vars:
+    ansible_ssh_user: root  
+    ansible_user: root  
+    ansible_ssh_port: 22  
+    ansible_ssh_pass: '******'  
+    ansible_become: true  
+    ansible_become_method: sudo  
+    ansible_become_user: root  
+    ansible_python_interpreter: /usr/bin/python3
+    # 下面这些影响离线物料准备，所以配置到 all 参数中, 网络能通的注释掉了
+    download_run_once: true
+    download_localhost: true
+    download_cache_dir: "/root/wk/kubespray/kubespray_cache"
+    download_force_cache: true
+    files_repo: "https://files.m.daocloud.io"
+    registry_host: "192.168.14.243:5000"
+    kube_network_plugin: "calico"
+    calico_version: "3.29.5"
+    kube_version: "1.33.11"
+    runc_version: "1.1.12"
+    container_manager: "containerd"
+    containerd_version: "2.2.2"
+    containerd_storage_dir: /data01/containerd
+    containerd_state_dir: /data01/containerd-state
+    loadbalancer_apiserver_localhost: true
+    loadbalancer_apiserver_type: nginx
+    loadbalancer_apiserver_port: 6443
+  children:
+    kube_control_plane:
+      hosts:
+        node1:
+    kube_node:
+      hosts:
+        node1:
+    etcd:
+      hosts:
+        node1:
+    k8s_cluster:
+      vars:
+        kubeadm_enabled: true
+        kubelet_deployment_type: host
+        kubectl_localhost: false
+        kubeconfig_localhost: false
+        kube_service_addresses: 10.96.0.0/16
+        kube_pods_subnet: 10.233.0.0/16

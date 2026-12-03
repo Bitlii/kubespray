@@ -1,0 +1,33 @@
+---
+- hosts: all
+  gather_facts: true
+  any_errors_fatal: "{{ any_errors_fatal | default(true) }}"
+  tasks:
+    - name: 显示操作系统类型
+      debug:
+        msg: "系统类型：{{ ansible_distribution }} {{ ansible_distribution_version }}"
+
+    - name: 显示内核版本
+      debug:
+        msg: "内核版本：{{ ansible_kernel }}"
+
+    - name: 显示系统架构
+      debug:
+        msg: "CPU架构：{{ ansible_architecture }}"
+
+    - name: 显示完整OS信息
+      debug:
+        msg: >-
+          系统全称：{{ ansible_os_family }}
+          发行版：{{ ansible_distribution }}
+          主版本：{{ ansible_distribution_major_version }}
+          完整版本：{{ ansible_distribution_version }}
+
+    # 系统基础配置（关闭防火墙、禁用 IPv6）
+    - include_role:
+        name: a/system_config
+
+    # 数据盘挂载
+    - include_role:
+        name: a/disk_mount
+
