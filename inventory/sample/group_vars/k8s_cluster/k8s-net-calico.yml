@@ -124,3 +124,11 @@ calico_pool_blocksize: 26
 
 # Calico apiserver (only with kdd)
 # calico_apiserver_enabled: false
+
+# calico mode
+calico_ipip_mode: 'Always'
+calico_ipv4pool_ipip: "Always"
+calico_vxlan_mode: 'Never'
+calico_network_backend: 'bird'
+calico_node_cpu_limit: "4"
+calico_felix_prometheusmetricsenabled: true
